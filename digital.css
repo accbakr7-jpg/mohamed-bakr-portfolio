@@ -1,0 +1,50 @@
+/* Digital transformation — home and case studies */
+#digital{background:#f3f7fa;scroll-margin-top:125px}
+#digital .section-head{max-width:930px}
+#digital .eyebrow,.dt-study .eyebrow{color:#086b72}
+.hero-role .dt-jump,.dt-link{display:inline;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.hero-role .dt-jump:hover{color:#fff}
+.dt-link{color:#08656c;font-weight:750}
+.dt-pair,.dt-intro,.dt-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.dt-card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #d8e2eb;box-shadow:0 8px 26px #061d3509}
+.dt-card:hover,.dt-card:focus-visible{border-color:#087079;box-shadow:0 8px 24px #061d3514}
+.dt-pic{width:100%;display:block;object-fit:cover;aspect-ratio:1.86;height:auto;object-position:50% 50%}
+.dt-copy{padding:clamp(21px,3vw,36px);flex:1;display:flex;flex-direction:column;align-items:start}
+.dt-copy h3,.dt-study h2{font-size:clamp(22px,2.1vw,29px);line-height:1.3;color:#061d35;margin:0}
+.dt-copy p,.dt-body p{font-size:17px;color:#3d5369;margin:11px 0 24px}
+.dt-copy .dt-link{margin-top:auto}
+.dt-study{background:white}
+.dt-study[dir=rtl]{font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.95}
+[dir=rtl] #digital h2,[dir=rtl] .dt-copy h3,.dt-study[dir=rtl] h2{line-height:1.45}
+[dir=rtl] #digital .eyebrow,.dt-study[dir=rtl] .eyebrow{letter-spacing:0;font-size:15px}
+.dt-head,.dt-top{background:#061d35;color:#fff}
+.dt-head .container,.dt-foot .container,.dt-links{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.dt-head .container{padding-block:16px;border-bottom:1px solid #ffffff2d;font-size:15px}
+.dt-home{display:flex;gap:14px;align-items:center}
+.dt-home b{font:32px Georgia,serif;letter-spacing:-2px;color:#f0c75e}
+.dt-head a:hover,.dt-foot a:hover{text-decoration:underline}
+.dt-intro{align-items:center;gap:6%;padding-block:clamp(36px,5vw,76px);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.dt-top .eyebrow{color:#f0c75e}
+.dt-intro h1{margin:16px 0 18px;font:700 clamp(36px,4.6vw,64px)/1.08 Georgia,serif}
+.dt-study[dir=rtl] h1{font-family:inherit;line-height:1.35}
+.dt-intro p{font-size:clamp(17px,1.55vw,20px);color:#d6e1ed;margin:0 0 22px}
+.dt-intro .dt-link{color:#f0c75e}
+.dt-intro .dt-pic{aspect-ratio:1.35;border-radius:16px}
+.dt-body{gap:6%;padding-block:clamp(38px,6vw,84px);grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.dt-body h2{margin-bottom:16px}
+.dt-body article{align-self:start}
+.dt-body aside{padding:clamp(20px,3vw,36px);background:#f3f7fa;border-radius:16px;align-self:start;scroll-margin:30px}
+.dt-sheet{width:100%;height:auto;display:block;border:1px solid #dfe7ef;margin-bottom:12px}
+.dt-steps{padding:0;list-style:none;margin:20px 0;counter-reset:dt}
+.dt-steps li{border-top:1px solid #ccdce4;display:flex;gap:18px;padding-block:14px;align-items:baseline;counter-increment:dt}
+.dt-steps li:before{content:counter(dt,decimal-leading-zero);font:700 16px Georgia,serif;color:#08656c}
+.dt-foot{background:#0a2f53;color:white;font-weight:650;padding-block:28px}
+.dt-foot .dt-link{color:#f0c75e}
+.dt-study a:focus-visible,#digital a:focus-visible,.dt-jump:focus-visible{outline:3px solid #d4a637;outline-offset:4px}
+@media(max-width:760px){
+ .dt-pair,.dt-intro,.dt-body{grid-template-columns:minmax(0,1fr);gap:26px}
+ .dt-intro .dt-pic{aspect-ratio:1.65}
+ .dt-home{gap:8px}
+ .dt-head .container{gap:10px}
+ .dt-foot .container{align-items:start;flex-direction:column}
+}
