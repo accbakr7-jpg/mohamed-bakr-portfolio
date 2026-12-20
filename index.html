@@ -227,79 +227,37 @@
     }
   </style>
 <style>
-    /* Finance Portfolio Assistant Demo */
-    .ai-fab{
-      position:fixed;right:22px;bottom:88px;z-index:10020;
-      display:flex;align-items:center;gap:10px;
-      border:0;border-radius:999px;padding:12px 16px;
-      background:#061d35;color:#fff;cursor:pointer;
-      box-shadow:0 14px 34px rgba(6,29,53,.28);
-      font:inherit;font-weight:800;
-    }
-    .ai-fab .ai-spark{color:#f1c45b;font-size:18px}
-    .ai-panel{
-      position:fixed;right:22px;bottom:150px;z-index:10030;
-      width:min(410px,calc(100vw - 28px));height:min(610px,calc(100vh - 190px));
-      display:none;flex-direction:column;overflow:hidden;
-      background:#fff;border:1px solid rgba(6,29,53,.12);
-      border-radius:20px;box-shadow:0 24px 70px rgba(6,29,53,.25)
-    }
-    .ai-panel.open{display:flex}
-    .ai-head{
-      background:linear-gradient(135deg,#061d35,#0d3154);
-      color:#fff;padding:16px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px
-    }
-    .ai-head-left{display:flex;gap:10px;align-items:center}
-    .ai-avatar{
-      width:38px;height:38px;border-radius:12px;background:#f1c45b;color:#061d35;
-      display:grid;place-items:center;font-weight:900
-    }
-    .ai-title{font-weight:900;line-height:1.2}
-    .ai-subtitle{font-size:12px;color:#cdd9e4;margin-top:2px}
-    .ai-close{border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer;line-height:1}
-    .ai-body{
-      flex:1;overflow:auto;padding:15px;background:#f6f8fa;scroll-behavior:smooth
-    }
-    .ai-msg{
-      max-width:88%;padding:11px 12px;border-radius:14px;margin:0 0 10px;
-      font-size:14px;line-height:1.48;white-space:pre-line
-    }
-    .ai-msg.bot{background:#fff;border:1px solid #e1e7ec;color:#22313f;border-top-left-radius:5px}
-    .ai-msg.user{margin-left:auto;background:#0d3154;color:#fff;border-top-right-radius:5px}
-    .ai-msg a{font-weight:800;color:#8a6211}
-    .ai-starters{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 13px}
-    .ai-chip{
-      border:1px solid #cad5de;background:#fff;color:#17324a;border-radius:999px;
-      padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer
-    }
-    .ai-note{
-      font-size:11px;color:#73808c;margin:4px 2px 10px;
-      padding:8px 10px;border-radius:9px;background:#eef2f5
-    }
-    .ai-foot{padding:12px;border-top:1px solid #e2e8ed;background:#fff}
-    .ai-input-row{display:flex;gap:8px}
-    .ai-input{
-      flex:1;border:1px solid #cfd8df;border-radius:12px;padding:11px 12px;
-      font:inherit;outline:none
-    }
-    .ai-input:focus{border-color:#6b8296;box-shadow:0 0 0 3px rgba(13,49,84,.08)}
-    .ai-send{
-      border:0;border-radius:12px;background:#f1c45b;color:#061d35;
-      font-weight:900;padding:0 14px;cursor:pointer
-    }
-    .ai-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-    .ai-action{
-      text-decoration:none;border:1px solid #cfd8df;border-radius:9px;
-      padding:7px 9px;font-size:12px;font-weight:800;color:#17324a;background:#fff
-    }
-    .ai-demo-badge{
-      display:inline-block;margin-top:5px;padding:3px 7px;border-radius:999px;
-      background:rgba(241,196,91,.16);color:#f5cf70;font-size:10px;font-weight:800
-    }
+    /* Quick questions */
+    .qq-fab{position:fixed;right:22px;bottom:144px;z-index:10020;display:flex;align-items:center;gap:9px;border:0;border-radius:999px;padding:12px 16px;background:#061d35;color:#fff;cursor:pointer;box-shadow:0 14px 34px rgba(6,29,53,.28);font:inherit;font-weight:800}
+    .qq-fab .qq-spark{color:#f1c45b;font-size:17px}
+    .qq-fab:focus-visible,.qq-chip:focus-visible,.qq-send:focus-visible,.qq-close:focus-visible,.qq-action:focus-visible{outline:3px solid #f1c45b;outline-offset:2px}
+    .qq-panel{position:fixed;right:22px;bottom:206px;z-index:10030;width:min(410px,calc(100vw - 28px));height:min(600px,calc(100vh - 230px));display:none;flex-direction:column;overflow:hidden;background:#fff;border:1px solid rgba(6,29,53,.12);border-radius:20px;box-shadow:0 24px 70px rgba(6,29,53,.25)}
+    .qq-panel.open{display:flex}
+    .qq-head{background:linear-gradient(135deg,#061d35,#0d3154);color:#fff;padding:16px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .qq-head-left{display:flex;gap:10px;align-items:center}
+    .qq-avatar{width:38px;height:38px;border-radius:12px;background:#f1c45b;color:#061d35;display:grid;place-items:center;font-weight:900;flex:none}
+    .qq-title{font-weight:900;line-height:1.2}
+    .qq-subtitle{font-size:12px;color:#cdd9e4;margin-top:2px}
+    .qq-close{border:0;background:transparent;color:#fff;font-size:25px;cursor:pointer;line-height:1;padding:4px}
+    .qq-body{flex:1;overflow:auto;padding:15px;background:#f6f8fa;scroll-behavior:smooth}
+    .qq-msg{max-width:88%;padding:11px 12px;border-radius:14px;margin:0 0 10px;font-size:14px;line-height:1.55;white-space:pre-line;text-align:start}
+    .qq-msg.bot{background:#fff;border:1px solid #e1e7ec;color:#22313f;border-start-start-radius:5px}
+    .qq-msg.user{margin-inline-start:auto;background:#0d3154;color:#fff;border-start-end-radius:5px}
+    .qq-starters{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 13px}
+    .qq-chip{border:1px solid #cad5de;background:#fff;color:#17324a;border-radius:999px;padding:8px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+    .qq-chip:hover{border-color:#8a6211;color:#8a6211}
+    .qq-note{font-size:11.5px;color:#5b6a76;margin:4px 2px 10px;padding:8px 10px;border-radius:9px;background:#eef2f5;line-height:1.5}
+    .qq-foot{padding:12px;border-top:1px solid #e2e8ed;background:#fff}
+    .qq-input-row{display:flex;gap:8px}
+    .qq-input{flex:1;min-width:0;border:1px solid #cfd8df;border-radius:12px;padding:11px 12px;font:inherit;outline:none}
+    .qq-input:focus{border-color:#6b8296;box-shadow:0 0 0 3px rgba(13,49,84,.08)}
+    .qq-send{border:0;border-radius:12px;background:#f1c45b;color:#061d35;font:inherit;font-weight:900;padding:0 14px;cursor:pointer}
+    .qq-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+    .qq-action{text-decoration:none;border:1px solid #cfd8df;border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:800;color:#17324a;background:#fff}
+    .qq-action.wa{background:#25D366;border-color:#25D366;color:#fff}
     @media(max-width:640px){
-      .ai-fab{right:14px;bottom:82px;padding:11px 13px}
-      .ai-fab .ai-label{display:none}
-      .ai-panel{right:14px;bottom:138px;height:calc(100vh - 160px)}
+      .qq-fab{right:14px;bottom:144px;padding:11px 14px}
+      .qq-panel{right:14px;bottom:206px;height:calc(100vh - 224px)}
     }
   </style>
 <link rel="stylesheet" href="digital.css?v=2">
@@ -751,44 +709,45 @@
 <div aria-label="Portfolio project preview" aria-modal="true" class="modal" id="imageModal" role="dialog">
 <div class="modal-card"><button aria-label="Close portfolio preview" class="modal-close" id="modalClose">×</button><img alt="" id="modalImg" decoding="async"/></div>
 </div>
-<!-- Finance Portfolio Assistant Demo -->
-<button aria-controls="aiPanel" aria-expanded="false" class="ai-fab" id="aiFab" type="button">
-<span class="ai-spark">✦</span><span class="ai-label">Ask about my experience</span>
+<!-- Quick questions -->
+<button aria-controls="qqPanel" aria-expanded="false" class="qq-fab" id="qqFab" type="button">
+<span aria-hidden="true" class="qq-spark">?</span><span class="qq-label">Quick questions</span>
 </button>
-<section aria-hidden="true" aria-label="Mohamed Bakr Finance Portfolio Assistant" class="ai-panel" id="aiPanel">
-<div class="ai-head">
-<div class="ai-head-left">
-<div class="ai-avatar">MB</div>
+<section aria-label="Quick questions about Mohamed Bakr" class="qq-panel" hidden id="qqPanel">
+<div class="qq-head">
+<div class="qq-head-left">
+<div aria-hidden="true" class="qq-avatar">MB</div>
 <div>
-<div class="ai-title">Mohamed Bakr — Finance Assistant</div>
-<div class="ai-subtitle">Experience · Case Studies · Part-Time Services</div>
-<span class="ai-demo-badge">DEMO — Live AI not connected yet</span>
+<div class="qq-title">Quick questions</div>
+<div class="qq-subtitle">Services · Experience · Systems · Contact</div>
 </div>
 </div>
-<button aria-label="Close assistant" class="ai-close" id="aiClose" type="button">×</button>
+<button aria-label="Close quick questions" class="qq-close" id="qqClose" type="button">×</button>
 </div>
-<div class="ai-body" id="aiBody">
-<div class="ai-msg bot">Hello 👋
-I can help you explore Mohamed Bakr's finance experience, case studies and professional services.
-
-Try one of the questions below.</div>
-<div class="ai-starters">
-<button class="ai-chip" data-q="Why hire Mohamed?">Why hire Mohamed?</button>
-<button class="ai-chip" data-q="Show financial case studies">Show financial case studies</button>
-<button class="ai-chip" data-q="Audit &amp; IFRS experience">Audit &amp; IFRS experience</button>
-<button class="ai-chip" data-q="Part-time services">Part-time services</button>
+<div aria-live="polite" class="qq-body" id="qqBody">
+<div class="qq-msg bot">Hello 👋
+Pick a question below, or type your own, to learn about Mohamed Bakr's services, experience and how to work with him.</div>
+<div class="qq-starters">
+<button class="qq-chip" data-q="What services does Mohamed offer?" type="button">What services does Mohamed offer?</button>
+<button class="qq-chip" data-q="Tell me about his experience" type="button">Tell me about his experience</button>
+<button class="qq-chip" data-q="Which systems and tools does he use?" type="button">Which systems and tools does he use?</button>
+<button class="qq-chip" data-q="Is he available for part-time or remote work?" type="button">Part-time or remote work?</button>
+<button class="qq-chip" data-q="What certifications does he hold?" type="button">Certifications</button>
+<button class="qq-chip" data-q="How can I contact Mohamed?" type="button">How can I contact him?</button>
 </div>
-<div class="ai-note">This is a front-end demo. It uses pre-written portfolio answers only. No API key or private company files are embedded in the website.</div>
+<div class="qq-note">Ready-made answers based on this website's content. For anything else, message Mohamed directly on WhatsApp.</div>
 </div>
-<div class="ai-foot">
-<div class="ai-input-row">
-<input autocomplete="off" class="ai-input" id="aiInput" placeholder="Ask about experience or projects..." type="text"/>
-<button class="ai-send" id="aiSend" type="button">Send</button>
+<div class="qq-foot">
+<div class="qq-input-row">
+<label class="sr-only" for="qqInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type your question</label>
+<input autocomplete="off" class="qq-input" id="qqInput" placeholder="Type a question..." type="text"/>
+<button class="qq-send" id="qqSend" type="button">Send</button>
 </div>
-<div class="ai-actions">
-<a class="ai-action" href="assets/Mohamed_Bakr_Executive_Finance_CV.pdf" rel="noopener" target="_blank">Download CV</a>
-<a class="ai-action" href="#contact">Contact Mohamed</a>
-<a class="ai-action" href="https://wa.me/966570943940?text=Hello%20Mohamed%2C%20I%20visited%20your%20finance%20portfolio%20and%20would%20like%20to%20discuss%20a%20professional%20opportunity." rel="noopener" target="_blank">WhatsApp</a>
+<div class="qq-actions">
+<a class="qq-action wa" href="https://wa.me/966570943940?text=Hello%20Mohamed%2C%20I%20visited%20your%20finance%20portfolio%20and%20would%20like%20to%20discuss%20a%20professional%20opportunity." rel="noopener" target="_blank">Chat on WhatsApp</a>
+<a class="qq-action" href="#services">Services</a>
+<a class="qq-action" href="#portfolio">Case studies</a>
+<a class="qq-action" href="#contact">Contact</a>
 </div>
 </div>
 </section>
@@ -800,136 +759,39 @@ Try one of the questions below.</div>
 </a>
 <script>
 (function(){
-  const fab = document.getElementById('aiFab');
-  const panel = document.getElementById('aiPanel');
-  const closeBtn = document.getElementById('aiClose');
-  const body = document.getElementById('aiBody');
-  const input = document.getElementById('aiInput');
-  const send = document.getElementById('aiSend');
-
-  if(!fab || !panel || !body || !input || !send) return;
-
-  const answers = [
-    {
-      keys:['fratelli','digital transformation','erp','فراتيللي','التحول الرقمي'],
-      text:`Mohamed designed FRATELLI ERP workflows for project costing, quotations and payment schedules. Development is ongoing. He also built FRATELLI’s bilingual website and designed its site visit request process. The two examples use illustrative figures. See Digital Transformation & Business Solutions for both studies.`
-    },
-    {
-      keys:['why hire','why should','hire mohamed','محمد'],
-      text:`Mohamed is a Chief Accountant with 15+ years of experience across financial reporting, IFRS, liquidity, project accounting, VAT/ZATCA, internal control and audit readiness.
-
-What makes the profile stronger is the evidence-based portfolio: liquidity rescue modeling, year-end close and audit support, local-content compliance, project profitability, receivables, payroll controls and financing analysis.
-
-For senior finance roles, the value proposition is: accounting control + management reporting + project-finance understanding + hands-on execution.`
-    },
-    {
-      keys:['case studies','case study','projects','portfolio','financial case'],
-      text:`The portfolio includes FRATELLI project cost control, customer request management and an Odoo manufacturing study. Featured finance projects include
-
-• Project 1001 — 6-Month Liquidity Rescue & Scenario Plan
-• Project 3001 — Year-End Financial Close, Reconciliations & Audit Evidence Pack
-• Project 2001 — Local Content Certification Readiness & Evidence Pack
-
-Supporting projects also cover payroll, employee cost, executive KPIs, receivables, project profitability, VAT controls, tender pricing and corporate financing.
-
-You can open the Portfolio section to inspect them.`
-    },
-    {
-      keys:['audit','ifrs','close','financial statements','year end'],
-      text:`Mohamed's audit-readiness work is demonstrated in Project 3001.
-
-The project covers year-end close, reconciliations and support across accrued revenue, expenses, banks, payroll, VAT, loans, fixed assets, customer balances and statutory liabilities.
-
-The evidence archive included 535 indexed files, and the work supported the finalized 2025 financial-statement and independent-audit process.
-
-Professional boundary: Mohamed handled accounting close, corrections, reconciliations and audit support; the independent auditor is responsible for the statutory audit opinion.`
-    },
-    {
-      keys:['liquidity','cash flow','cashflow','cash','rescue'],
-      text:`Project 1001 demonstrates Mohamed's liquidity and decision-support capability.
-
-The analysis identified a 27.4% deduction rate and an estimated SAR 188,996 monthly cash deficit across 12 anonymized projects. It also found that 97.2% of deductions were concentrated in four projects.
-
-Three recovery scenarios were modeled, combining deduction reduction, cost savings, debt-service relief and payment prioritization.`
-    },
-    {
-      keys:['local content','saudization','compliance','محتوى','المحتوى'],
-      text:`Project 2001 focuses on Local Content certification readiness and audit evidence.
-
-The case study presents a verified 55.9% baseline, 166 payroll records, supplier-spend mapping of about SAR 3.96m, 12-month GOSI review and structured evidence preparation.
-
-The value is not only compliance — it demonstrates data reconciliation, document control, audit readiness and management visibility.`
-    },
-    {
-      keys:['part-time','part time','freelance','advisory','services','remote'],
-      text:`Mohamed is currently working as a Chief Accountant and is open to selected part-time, remote, project-based and finance-advisory assignments.
-
-Suitable assignments include:
-• Month-end / year-end closing
-• Cash-flow and liquidity analysis
-• Project profitability and cost control
-• AR aging and collections
-• VAT/ZATCA reconciliations
-• Audit readiness and supporting schedules
-• Management dashboards and financial models
-
-Use Contact Mohamed or WhatsApp below to discuss scope and availability.`
-    },
-    {
-      keys:['engineering','consulting','project accounting','projects accounting','استشارات','هندسية'],
-      text:`Mohamed has direct exposure to project-based accounting and previously worked in an engineering consulting office.
-
-Relevant capabilities include project billing, receivables, revenue matching, project cost analysis, cash-flow visibility, accrued revenue, audit support and management reporting — all highly relevant to engineering and consulting environments.`
-    }
+  var fab=document.getElementById('qqFab'),panel=document.getElementById('qqPanel'),
+      closeBtn=document.getElementById('qqClose'),body=document.getElementById('qqBody'),
+      input=document.getElementById('qqInput'),send=document.getElementById('qqSend');
+  if(!fab||!panel||!body||!input||!send)return;
+  var answers=[
+    {keys:['service','services','offer','help with','الخدمات','خدمة','تقدم'],
+     text:"Mohamed's services cover six areas:\n• Financial Reporting & Closing\n• Cash Flow & Liquidity\n• VAT & ZATCA Support\n• Project Accounting & Cost Control\n• AR / AP & Reconciliations\n• Dashboards & Financial Analysis\n\nSee the Services section for details, or message him on WhatsApp to discuss your situation."},
+    {keys:['experience','years','background','who is','hire','الخبرة','خبرة','سنوات','من هو'],
+     text:"Mohamed Bakr is a Financial Controller & Chief Accountant based in Riyadh, with 15+ years of experience in financial reporting, cash flow and liquidity, VAT & ZATCA, project accounting, cost control, internal control and management reporting.\n\nThe Experience section lists his roles, and the Portfolio section shows evidence-based case studies."},
+    {keys:['tool','tools','system','systems','software','erp','qoyod','odoo','daftra','dynamics','excel','power bi','zatca','etimad','الأنظمة','نظام','أدوات','قيود','دفترة','اعتماد'],
+     text:"Systems and tools Mohamed works with: Qoyod, Odoo, Daftra, Microtech, Microsoft Dynamics AX, Microsoft Excel, Power BI, ZATCA Fatoora and the Etimad platform.\n\nSee the Systems & Tools section for the full list."},
+    {keys:['part-time','part time','remote','freelance','project-based','advisory','available','availability','contract','engagement','دوام جزئي','عن بعد','عن بُعد','مشاريع','استشارات','متاح','تعاقد'],
+     text:"Mohamed is open to selected part-time, remote, project-based and finance-advisory opportunities in Riyadh and across Saudi Arabia.\n\nTo discuss scope and fit, use the WhatsApp button below or the Contact section."},
+    {keys:['certificate','certificates','certification','credential','diploma','course','cma','الشهادات','شهادة','دبلوم','دورة'],
+     text:"The Certifications & Credentials section lists training diplomas and courses in Financial Manager, Data Analysis and CMA Part 1 (2025), plus an experience certificate as an accountant (2022–2024).\n\nCertificate copies are available on request."},
+    {keys:['case stud','portfolio','project 1001','liquidity','audit','local content','fratelli','دراسات حالة','الأعمال','السيولة','المحتوى المحلي'],
+     text:"The Portfolio section presents case studies built around challenge, analysis, action and outcome — including a 6-month liquidity rescue plan, year-end close and audit readiness, local-content certification readiness, and FRATELLI ERP and platform work, plus supporting projects on payroll, receivables, project profitability and financing."},
+    {keys:['contact','reach','email','phone','whatsapp','تواصل','بريد','هاتف','واتساب'],
+     text:"You can reach Mohamed on WhatsApp or by phone at +966 57 094 3940, or by email at acc.bakr7@gmail.com.\n\nThe WhatsApp button below opens a chat with a ready-made first message."}
   ];
-
-  function openPanel(){
-    panel.classList.add('open');
-    panel.setAttribute('aria-hidden','false');
-    fab.setAttribute('aria-expanded','true');
-    setTimeout(()=>input.focus(),100);
-  }
-  function closePanel(){
-    panel.classList.remove('open');
-    panel.setAttribute('aria-hidden','true');
-    fab.setAttribute('aria-expanded','false');
-  }
-  function addMsg(text, who){
-    const div = document.createElement('div');
-    div.className = 'ai-msg ' + who;
-    div.textContent = text;
-    body.appendChild(div);
-    body.scrollTop = body.scrollHeight;
-  }
-  function getAnswer(q){
-    const s = q.toLowerCase();
-    let best = null, score = 0;
-    for(const item of answers){
-      let local = 0;
-      for(const k of item.keys) if(s.includes(k.toLowerCase())) local++;
-      if(local > score){ score = local; best = item; }
-    }
-    if(best) return best.text;
-    return `This demo currently answers questions about Mohamed's experience, case studies, audit/IFRS work, liquidity, local content and part-time services.
-
-For a live version, the next step is to connect this interface securely to the OpenAI API and a curated portfolio knowledge base.`;
-  }
-  function submit(q){
-    const text = (q || input.value).trim();
-    if(!text) return;
-    addMsg(text,'user');
-    input.value='';
-    setTimeout(()=>addMsg(getAnswer(text),'bot'),180);
-  }
-
-  fab.addEventListener('click', openPanel);
-  closeBtn.addEventListener('click', closePanel);
-  send.addEventListener('click', ()=>submit());
-  input.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
-  document.querySelectorAll('.ai-chip').forEach(btn=>{
-    btn.addEventListener('click', ()=>submit(btn.getAttribute('data-q')));
-  });
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closePanel(); });
+  function openPanel(){panel.classList.add('open');panel.removeAttribute('hidden');fab.setAttribute('aria-expanded','true');setTimeout(function(){input.focus();},80);}
+  function closePanel(){if(!panel.classList.contains('open'))return;panel.classList.remove('open');panel.setAttribute('hidden','');fab.setAttribute('aria-expanded','false');fab.focus();}
+  function addMsg(text,who){var d=document.createElement('div');d.className='qq-msg '+who;d.textContent=text;body.appendChild(d);body.scrollTop=body.scrollHeight;}
+  function getAnswer(q){var s=' '+q.toLowerCase()+' ',best=null,score=0;
+    answers.forEach(function(item){var local=0;item.keys.forEach(function(k){if(s.indexOf(k.toLowerCase())>-1)local++;});if(local>score){score=local;best=item;}});
+    return best?best.text:"I have ready answers about Mohamed's services, experience, systems, engagement types, certifications, case studies and contact details — try one of the suggested questions above.\n\nFor anything else, message Mohamed directly on WhatsApp using the button below.";}
+  function submit(q){var text=(q||input.value).trim();if(!text)return;addMsg(text,'user');input.value='';setTimeout(function(){addMsg(getAnswer(text),'bot');},160);}
+  fab.addEventListener('click',function(){panel.classList.contains('open')?closePanel():openPanel();});
+  closeBtn.addEventListener('click',closePanel);
+  send.addEventListener('click',function(){submit();});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
+  panel.querySelectorAll('.qq-chip').forEach(function(btn){btn.addEventListener('click',function(){submit(btn.getAttribute('data-q'));});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closePanel();});
 })();
 </script>
 <script src="script.js"></script>
