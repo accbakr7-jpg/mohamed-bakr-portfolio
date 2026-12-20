@@ -34,18 +34,29 @@ const modal = document.getElementById('imageModal');
 const modalImg = document.getElementById('modalImg');
 const modalClose = document.getElementById('modalClose');
 
+let lastProjectTrigger = null;
 document.querySelectorAll('[data-full]').forEach(el => {
-  el.setAttribute('role','button');
-  el.setAttribute('tabindex','0');
+  const card = el.closest('.project') || el;
+  const isArabic = document.documentElement.lang.startsWith('ar');
+  const title = el.dataset.alt || card.querySelector('h3')?.textContent.trim() || 'Portfolio project';
+  card.classList.add('project-clickable');
+  card.setAttribute('role','button');
+  card.setAttribute('tabindex','0');
+  card.setAttribute('aria-label', isArabic ? `معاينة المشروع: ${title}` : `Preview project: ${title}`);
   const openProject = () => {
+    lastProjectTrigger = card;
     modalImg.src = el.dataset.full;
-    modalImg.alt = el.dataset.alt || 'Portfolio project';
+    modalImg.alt = title;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
     modalClose.focus();
   };
-  el.addEventListener('click', openProject);
-  el.addEventListener('keydown', e => {
+  card.addEventListener('click', e => {
+    if(e.target.closest('a, button')) return;
+    openProject();
+  });
+  card.addEventListener('keydown', e => {
+    if(e.target !== card) return;
     if(e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       openProject();
@@ -53,9 +64,11 @@ document.querySelectorAll('[data-full]').forEach(el => {
   });
 });
 function closeModal(){
+  if(!modal?.classList.contains('open')) return;
   modal.classList.remove('open');
   modalImg.src='';
   document.body.style.overflow='';
+  lastProjectTrigger?.focus();
 }
 modalClose?.addEventListener('click', closeModal);
 modal?.addEventListener('click', e => { if(e.target === modal) closeModal(); });

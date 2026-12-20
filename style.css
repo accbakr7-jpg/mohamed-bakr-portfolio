@@ -223,7 +223,7 @@ button{font:inherit}
 .footer{background:#031423;color:#9eb1c0;padding:20px 0;font-size:11px}
 .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
 
-.modal{position:fixed;inset:0;z-index:100;background:rgba(1,12,23,.91);display:none;align-items:center;justify-content:center;padding:28px}
+.modal{position:fixed;inset:0;z-index:13000;background:rgba(1,12,23,.91);display:none;align-items:center;justify-content:center;padding:28px}
 .modal.open{display:flex}
 .modal-card{position:relative;max-width:min(1260px,96vw);max-height:92vh}
 .modal-card img{display:block;max-width:100%;max-height:88vh;border-radius:10px;background:#fff}
@@ -523,3 +523,7 @@ button{font:inherit}
 @media (max-width:1020px){.certs-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.certs-grid{grid-template-columns:1fr}}
 [dir="rtl"] .cert-type{letter-spacing:0}
+
+.project-clickable{cursor:pointer}
+.project-clickable:hover{box-shadow:0 18px 44px rgba(6,29,53,.16)}
+.project-clickable:focus-visible{outline:3px solid #d4a637;outline-offset:3px}
